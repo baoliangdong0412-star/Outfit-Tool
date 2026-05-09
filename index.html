@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>衣橱目录</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="衣服目录">
+        <div class="brand">
+          <div class="brand-mark">衣</div>
+          <div>
+            <h1>衣橱目录</h1>
+            <p>按类别、颜色和风格整理</p>
+          </div>
+        </div>
+
+        <button class="home-nav-button" id="openWardrobeHome" type="button">
+          <strong>主目录</strong>
+          <span>全部分类</span>
+        </button>
+
+        <nav class="category-list" id="categoryList"></nav>
+
+        <button class="match-nav-button" id="openOutfits" type="button">
+          <strong>搭配</strong>
+          <span>上衣 + 下衣</span>
+        </button>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="sectionEyebrow">当前目录</p>
+            <h2 id="categoryTitle">外套</h2>
+          </div>
+          <button class="primary-button" id="openAddDialog" type="button">
+            <span aria-hidden="true">+</span>
+            添加衣服
+          </button>
+        </header>
+
+        <section class="outfit-panel" id="outfitPanel" hidden>
+          <div class="outfit-controls">
+            <button class="primary-button" id="randomOutfit" type="button">随机搭配</button>
+            <div class="style-picker">
+              <label for="styleFilter">按风格搭配</label>
+              <select id="styleFilter"></select>
+            </div>
+            <button class="secondary-button" id="styleOutfit" type="button">生成</button>
+          </div>
+          <section class="outfit-result" id="outfitResult"></section>
+        </section>
+
+        <section class="wardrobe-groups" id="wardrobeGrid" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <dialog class="item-dialog" id="itemDialog">
+      <form class="item-form" id="itemForm">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow" id="formModeLabel">新建条目</p>
+            <h3 id="formTitle">添加一件衣服</h3>
+          </div>
+          <button class="icon-button" id="closeDialog" type="button" aria-label="关闭">×</button>
+        </div>
+
+        <label>
+          名字
+          <input id="itemName" name="name" type="text" placeholder="例如：黑色短款夹克" required />
+        </label>
+
+        <label>
+          颜色
+          <input id="itemColor" name="color" type="text" placeholder="例如：黑色 / 奶白 / 牛仔蓝" required />
+        </label>
+
+        <label>
+          风格
+          <input id="itemStyle" name="style" type="text" list="styleSuggestions" placeholder="例如：通勤 / 休闲 / 甜酷" required />
+          <datalist id="styleSuggestions">
+            <option value="日常"></option>
+            <option value="通勤"></option>
+            <option value="休闲"></option>
+            <option value="甜酷"></option>
+            <option value="约会"></option>
+            <option value="运动"></option>
+          </datalist>
+        </label>
+
+        <label>
+          目录
+          <select id="itemCategory" name="category" required></select>
+        </label>
+
+        <label class="upload-box" for="itemPhoto">
+          <input id="itemPhoto" name="photo" type="file" accept="image/*" />
+          <span id="photoPrompt">上传衣服照片</span>
+          <img id="photoPreview" alt="" />
+        </label>
+
+        <div class="form-actions">
+          <button class="secondary-button" id="cancelAdd" type="button">取消</button>
+          <button class="primary-button" id="saveItemButton" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="detail-dialog" id="detailDialog">
+      <article class="detail-card" id="detailCard"></article>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
